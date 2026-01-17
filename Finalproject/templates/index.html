@@ -7,8 +7,15 @@
 {% block main %}
     <div>
         <h1>Welcome to Pomodoro App!</h1>
+        <h2><b>What are Pomodoros?</b></h2>
+        <div>
+            <p>A Pomodoro is a time management technique where you work for a set amount of minutes. Then you take a short break for a set amount of minutes.</p>
+            <p>The completion of these two is considered 1 pomodoro. And you can decide how long to work and how long to rest. It's based on what works for you.</p>
+            <p>Below you can set your work, rest and amount of pomodoros. Have fun!</p>
+        </div>
+       
         <form action="/" method="post">
-            <div class="mb-3" style="text-align: center;">
+            <div class="mb-3">
                 <input autocomplete="off" autofocus class="form-control max-auto w-auto" name="workm" placeholder="Work pomodoro(s)? (minutes)" type="number">
                 <input autocomplete="off" class="form-control max-auto w-auto" name="restm" placeholder="Rest pomodoro(s)? (minutes)" type="number">
                 <input autocomplete="off" class="form-control max-auto w-auto" name="pomodoros" placeholder="How many pomodoros would you like to do?" type="number">
