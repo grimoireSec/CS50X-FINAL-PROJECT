@@ -5,5 +5,15 @@
 {% endblock %}
 
 {% block main %}
-    <h1> Welcome! </h1>
+    <div>
+        <h1>Welcome to Pomodoro App!</h1>
+        <form action="/" method="post">
+            <div class="mb-3" style="text-align: center;">
+                <input autocomplete="off" autofocus class="form-control max-auto w-auto" name="workm" placeholder="Work pomodoro(s)? (minutes)" type="number">
+                <input autocomplete="off" class="form-control max-auto w-auto" name="restm" placeholder="Rest pomodoro(s)? (minutes)" type="number">
+                <input autocomplete="off" class="form-control max-auto w-auto" name="pomodoros" placeholder="How many pomodoros would you like to do?" type="number">
+            </div>
+        <div>
+            <button class="btn btn-primary" type="submit">START</button>
+        </div>
 {% endblock %}

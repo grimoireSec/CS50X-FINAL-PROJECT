@@ -1,26 +1,53 @@
-from flask import Flask,redirect, render_template, url_for, session
+from flask import Flask,redirect, render_template, request, url_for, session
 import requests
 
 app = Flask(__name__)
 app.secret_key = "dev"
 
+# STATUS: CHECKED BUT YOU NEED TO FINISH THE HTML INPUT WIDTH AND HANDELING THE WORKSHEETS TRANSITION TO DISPLAY ON WORK.HTML
 @app.route("/", methods=["GET", "POST"])
 def index():
-    # Show the main page
+    # Show the main page which allows the user to input their desired work and rest times 
+    if request.method == "POST":
+        
+        # Makes sure that the timers and pomodoros have been set
+        workm = request.form.get("workm")
+        if not workm:
+            return redirect("/")
+        
+        restm = request.form.get("restm")
+        if not restm:
+            return redirect("/")
+        
+        pomodoros = request.form.get("pomodoros")
+        if not pomodoros:
+            return redirect("/")
+        
+        # The worksheet is the list with the inputed data that'll be used to assign times
+        worksheet = []
+
+        worksheet(
+            workm,
+            restm,
+            pomodoros
+        )
     
     return render_template("index.html")
 
+# STATUS: NOT DONE
 @app.route("/work", methods=["GET", "POST"])
 def work():
     # Shows the time inputed for the work period of the pomodoro
     return render_template("work.html")
 
+# STATUS: NOT DONE
 @app.route("/rest")
 def rest():
     # Shows once in the rest period of the pomodoro
 
     return render_template("rest.html")
 
+# STATUS: NOT DONE
 app.route("/finished")
 def finished():
     # Shows a congratulatory message once the pomodoro(s) are complete
