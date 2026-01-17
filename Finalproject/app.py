@@ -6,6 +6,7 @@ app.secret_key = "dev"
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    
     return render_template("index.html")
 
 @app.route("/work", methods=["GET", "POST"])
