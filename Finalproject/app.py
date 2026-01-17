@@ -1,5 +1,6 @@
+
+
 from flask import Flask,redirect, render_template, request, url_for, session
-import requests
 
 app = Flask(__name__)
 app.secret_key = "dev"
@@ -31,8 +32,7 @@ def index():
             restm,
             pomodoros
         )
-    
-    return render_template("index.html")
+    return render_template("work.html")
 
 # STATUS: NOT DONE
 @app.route("/work", methods=["GET", "POST"])
