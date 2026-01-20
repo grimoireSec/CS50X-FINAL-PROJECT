@@ -1,4 +1,4 @@
-
+# I asked ChatGPT how to append data to a list
 
 from flask import Flask,redirect, render_template, request, url_for, session
 
@@ -24,15 +24,17 @@ def index():
         if not pomodoros:
             return redirect("/")
         
-        # The worksheet is the list with the inputed data that'll be used to assign times
-        worksheet = []
+        # This makes the data inputed accessible throughout all my routes
+        workm = int(request.form.get("workm"))
+        restm = int(request.form.get("restm"))
+        pomodoros = int(request.form.get("pomodoros"))
 
-        worksheet(
-            workm,
-            restm,
-            pomodoros
-        )
-    return render_template("work.html")
+        session["workm"] = workm
+        session["restm"] = restm
+        session["pomodoros"] = pomodoros
+        session["current"] = 1
+
+    return redirect("work.html")
 
 # STATUS: NOT DONE
 @app.route("/work", methods=["GET", "POST"])
@@ -48,7 +50,7 @@ def rest():
     return render_template("rest.html")
 
 # STATUS: NOT DONE
-app.route("/finished")
+@app.route("/finished")
 def finished():
     # Shows a congratulatory message once the pomodoro(s) are complete
     
