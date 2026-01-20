@@ -34,27 +34,40 @@ def index():
         session["pomodoros"] = pomodoros
         session["current"] = 1
 
-    return redirect("work.html")
+    return redirect(url_for("work"))
 
 # STATUS: NOT DONE
 @app.route("/work", methods=["GET", "POST"])
 def work():
     # Shows the time inputed for the work period of the pomodoro
-    return render_template("work.html")
+    workm = session.get("workm")
+    current = session.get("current")
+    total = session.get("pomodoros")
+
+
+    return render_template("work.html", workm=workm, current=current, total=total)
+
+    return redirect(url_for("rest"))
 
 # STATUS: NOT DONE
 @app.route("/rest")
 def rest():
     # Shows once in the rest period of the pomodoro
+    restm = session.get("restm")
+    current = session.get("current")
+    total = session.get("pomodoros")
 
-    return render_template("rest.html")
+    return render_template("rest.html", restm=restm, current=current, total=total)
+
+    return redirect("finished.html")
 
 # STATUS: NOT DONE
 @app.route("/finished")
 def finished():
     # Shows a congratulatory message once the pomodoro(s) are complete
     
-    return render_template("finished.html")
+    session.clear()
+    return render_template("finished")
 
 
 if __name__ == "__main__":
