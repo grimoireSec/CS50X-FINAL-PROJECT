@@ -1,20 +1,46 @@
 {% extends "layout.html" %}
 
-{% block title }
+{# jinja2 variables: work., current, total #}
+
+{% block title %}
     Rest
 {% endblock %}
 
 {% block main %}
 
 <div>
-    <h1>Enjoy your break!</h1>
-    <div>
-        <h2>Keep an eye on the time</h2>
-    </div>
-    <div>
-        <h3>Time remaining: {{ restm }} minute(s)</h3>
-        <h3>Pomdoro's Left: {{ total }} Left</h3>
-    </div>
-</div>
+    <h1>Rest Time!</h1>
+    <h2>Pomodoro {{ current }} of {{ total }}</h2>
 
+    <h3>Time remaining: <span id="timer">{{ restm }}:00</span></h3>
+
+    <script>
+        let minutes = {{ restm | int }};
+        let seconds = 0;
+        const timerDisplay = document.getElementById('timer');
+
+        function updateTimer() {
+            let minStr = String(minutes).padStart(2, '0');
+            let secStr = String(seconds).padStart(2, '0');
+            timerDisplay.textContent = `${minStr}:${secStr}`;
+        }
+
+        function tick() {
+            if (seconds === 0) {
+                if (minutes === 0) {
+                    window.location.href = "{{ url_for('work') }}";
+                } else {
+                    minutes--;
+                    seconds = 59;
+                }
+            } else {
+                seconds--;
+            }
+            updateTimer();
+        }
+
+        updateTimer();
+        setInterval(tick, 1000);
+    </script>
+</div>
 {% endblock %}

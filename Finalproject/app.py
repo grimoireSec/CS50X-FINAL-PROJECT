@@ -27,11 +27,6 @@ def index():
         if not pomodoros:
             return redirect("/")
         
-        # This makes the data inputed accessible throughout all my routes
-        workm = int(request.form.get("workm"))
-        restm = int(request.form.get("restm"))
-        pomodoros = int(request.form.get("pomodoros"))
-
         session["workm"] = int(workm)
         session["restm"] = int(restm)
         session["pomodoros"] = int(pomodoros)
@@ -65,7 +60,7 @@ def rest():
     total = session.get("pomodoros")
 
     # SAFTEY CHECK DO NOT TOUCH
-    if not restm or not total:
+    if restm is None or current is None or total is None:
         return redirect(url_for("index"))
     
     # Pomodoro counter
@@ -83,9 +78,8 @@ def rest():
 @app.route("/finished")
 def finished():
     # Shows a congratulatory message once the pomodoro(s) are complete
-    
     session.clear()
-    return render_template("finished")
+    return render_template("finished.html")
 
 
 if __name__ == "__main__":
