@@ -1,6 +1,7 @@
 # I asked ChatGPT how to append data to a list
 # I asked ChatGPT how to reference session data across routes
 # I asked ChatGPT what the difference between redirecting and render_templates
+# I asked ChatGPT what does let do and what does const mean
 
 from flask import Flask,redirect, render_template, request, url_for, session
 
@@ -63,7 +64,18 @@ def rest():
     current = session.get("current")
     total = session.get("pomodoros")
 
-    return redirect(url_for("rest", restm=restm, current=current, total=total))
+    # SAFTEY CHECK DO NOT TOUCH
+    if not restm or not total:
+        return redirect(url_for("index"))
+    
+    # Pomodoro counter
+    display_current = current
+    session["current"] = current + 1
+
+    if session["current"] > total:
+        return redirect(url_for("finished"))
+
+    return render_template("rest.html", restm=restm, current=display_current, total=total)
 
 
 

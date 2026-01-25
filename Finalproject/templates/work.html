@@ -6,15 +6,15 @@
 
 {% block main %}
 
+<div>
+    <h1>Working...</h1>
     <div>
-        <h1>Working...</h1>
-        <div>
-            <h2>You've got this!</h2>
-        </div>
-        <div>
-            <h3>Time remaining: {{ workm.workm }} minute(s)</h3>
-            <h3>Pomodoro's Left: {{ total.pomodoros }} Pomodoro(s) Left</h3>
-        </div>
-            {% endfor %}
+        <h2>You've got this!</h2>
     </div>
+    <div>
+        <h3>Time remaining: {{ workm }} minute(s)</h3>
+        <h3>Pomodoro's Left: {{ total }} Left</h3>
+    </div>
+</div>
+
 {% endblock %}

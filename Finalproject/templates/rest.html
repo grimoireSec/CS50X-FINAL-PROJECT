@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+
+{% block title }
+    Rest
+{% endblock %}
+
+{% block main %}
+
+<div>
+    <h1>Enjoy your break!</h1>
+    <div>
+        <h2>Keep an eye on the time</h2>
+    </div>
+    <div>
+        <h3>Time remaining: {{ restm }} minute(s)</h3>
+        <h3>Pomdoro's Left: {{ total }} Left</h3>
+    </div>
+</div>
+
+{% endblock %}
