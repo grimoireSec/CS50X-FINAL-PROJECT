@@ -8,7 +8,7 @@ from flask import Flask,redirect, render_template, request, url_for, session
 app = Flask(__name__)
 app.secret_key = "dev"
 
-# STATUS: CHECKED BUT YOU NEED TO FINISH THE HTML INPUT WIDTH AND HANDELING THE WORKSHEETS TRANSITION TO DISPLAY ON WORK.HTML
+# STATUS: DONE DON'T TOUCH UNLESS OPTIMZING
 @app.route("/", methods=["GET", "POST"])
 def index():
     # Show the main page which allows the user to input their desired work and rest times 
@@ -42,7 +42,7 @@ def index():
     # SHOWS the index page
     return render_template("index.html")
 
-# STATUS: NOT DONE
+# STATUS: DONE DON'T TOUCH UNLESS OPTIMIZING
 @app.route("/work", methods=["GET", "POST"])
 def work():
     # Shows the time inputed for the work period of the pomodoro
@@ -56,7 +56,7 @@ def work():
     
     return render_template("work.html", workm=workm, current=current, total=total)
 
-# STATUS: NOT DONE
+# STATUS: DONE DONT TOUCH UNLESS OPTIMIZING
 @app.route("/rest")
 def rest():
     # Shows once in the rest period of the pomodoro
@@ -79,7 +79,7 @@ def rest():
 
 
 
-# STATUS: NOT DONE
+# STATUS: FINISHED DON'T TOUCH UNLESS OPTIMIZING
 @app.route("/finished")
 def finished():
     # Shows a congratulatory message once the pomodoro(s) are complete
