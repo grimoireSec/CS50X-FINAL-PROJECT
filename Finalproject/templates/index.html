@@ -14,7 +14,7 @@
             <p>Below you can set your work, rest and amount of pomodoros. Have fun!</p>
         </div>
        
-        <form action="/" method="post">
+        <form action="{{ url_for('index') }}" method="post">
             <div class="mb-3">
                 <input autocomplete="off" autofocus class="form-control max-auto w-auto" name="workm" placeholder="Work pomodoro(s)?" type="number">
                 <input autocomplete="off" class="form-control max-auto w-auto" name="restm" placeholder="Rest pomodoro(s)?" type="number">
@@ -23,4 +23,5 @@
         <div>
             <button class="btn btn-primary" type="submit">START</button>
         </div>
+        </form>
 {% endblock %}

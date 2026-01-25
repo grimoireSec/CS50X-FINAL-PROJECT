@@ -1,4 +1,6 @@
 # I asked ChatGPT how to append data to a list
+# I asked ChatGPT how to reference session data across routes
+# I asked ChatGPT what the difference between redirecting and render_templates
 
 from flask import Flask,redirect, render_template, request, url_for, session
 
@@ -29,12 +31,15 @@ def index():
         restm = int(request.form.get("restm"))
         pomodoros = int(request.form.get("pomodoros"))
 
-        session["workm"] = workm
-        session["restm"] = restm
-        session["pomodoros"] = pomodoros
+        session["workm"] = int(workm)
+        session["restm"] = int(restm)
+        session["pomodoros"] = int(pomodoros)
         session["current"] = 1
+        # If everything works, it goes to work
+        return redirect(url_for("work"))
 
-    return redirect(url_for("work"))
+    # SHOWS the index page
+    return render_template("index.html")
 
 # STATUS: NOT DONE
 @app.route("/work", methods=["GET", "POST"])
@@ -44,10 +49,11 @@ def work():
     current = session.get("current")
     total = session.get("pomodoros")
 
-
+    # SAFETY CHECK DONT TOUCH
+    if not workm or not total:
+        return redirect(url_for("index"))
+    
     return render_template("work.html", workm=workm, current=current, total=total)
-
-    return redirect(url_for("rest"))
 
 # STATUS: NOT DONE
 @app.route("/rest")
@@ -57,9 +63,9 @@ def rest():
     current = session.get("current")
     total = session.get("pomodoros")
 
-    return render_template("rest.html", restm=restm, current=current, total=total)
+    return redirect(url_for("rest", restm=restm, current=current, total=total))
 
-    return redirect("finished.html")
+
 
 # STATUS: NOT DONE
 @app.route("/finished")
