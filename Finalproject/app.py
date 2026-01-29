@@ -73,7 +73,6 @@ def rest():
     return render_template("rest.html", restm=restm, current=display_current, total=total)
 
 
-
 # STATUS: FINISHED DON'T TOUCH UNLESS OPTIMIZING
 @app.route("/finished")
 def finished():

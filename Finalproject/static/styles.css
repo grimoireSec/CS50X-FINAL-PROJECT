@@ -3,8 +3,20 @@ head {
     text-align: center;
 }
 
+body {
+    text-align: center;
+}
+
 h1 {
     text-align: center;
     font-family: Georgia, 'Times New Roman', Times, serif;
 }
 
+div {
+    text-align: center;
+    
+}
+
+input {
+    text-align: center;
+}
