@@ -5,6 +5,13 @@ head {
 
 body {
     text-align: center;
+    background-color: black;
+}
+/* I looked up what justify-content meant in Google's Gemini AI */
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 h1 {
