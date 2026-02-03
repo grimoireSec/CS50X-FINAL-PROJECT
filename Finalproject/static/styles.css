@@ -6,6 +6,10 @@ head {
 body {
     text-align: center;
     background-color: black;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    margin: 0;
 }
 
 /* I looked up what justify-content meant in Google's Gemini AI */
