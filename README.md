@@ -1,5 +1,5 @@
 # THE POMODORO APP (CS50x Final Project)
-### Video Demo: TODO
+### Video Demo: https://youtu.be/b2uBu_Q81F0
 ### Project description:
 This project is a Pomodoro web application created as my final project for CS50X. The purpose of this application is to provide a simple, distraction-free, ad-free, productivity tool that helps users structure focused work sessions and intentional rest periods.
 
