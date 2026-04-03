@@ -6,7 +6,7 @@
 from flask import Flask,redirect, render_template, request, url_for, session
 
 app = Flask(__name__)
-app.secret_key = "dev"
+app.secret_key = "your-secret-key-here"  # Change this to a secure random key in production
 
 # STATUS: DONE DON'T TOUCH UNLESS OPTIMZING
 @app.route("/", methods=["GET", "POST"])
