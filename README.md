@@ -114,9 +114,9 @@ pip install flask
 ```
 python app.py
 ```
-5. Open a browser and navigate to:
+5. Open a browser and navigate to your browser:
 ```
-http://127.0.0.1:5000/
+Local Browser Only
 ```
 
 ## Acknowledgments 
